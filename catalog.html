@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoDrive</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="settings.js"></script>
+</head>
+
+<body>
+
+  <input type="checkbox" id="theme-toggle" class="setting-checkbox">
+  <input type="checkbox" id="font-toggle" class="setting-checkbox">
+
+  <div class="page-wrapper">
+    <header>
+      <div class="container header-inner">
+        <a href="index.html" class="logo">AUTO<span>DRIVE</span></a>
+        <nav>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html" class="active">Каталог авто</a></li>
+            <li><a href="services.html">Услуги и кредит</a></li>
+            <li><a href="about.html">О салоне</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+            <li>
+              <details class="settings-menu">
+                <summary>⚙️ Настройки</summary>
+                <div class="settings-dropdown">
+                  <div class="settings-title">Оформление сайта</div>
+                  <label for="theme-toggle" class="switch-label">
+                    <span>Тёмная тема</span>
+                    <span class="switch-track theme-track">
+                      <span class="switch-thumb"></span>
+                    </span>
+                  </label>
+                  <label for="font-toggle" class="switch-label">
+                    <span>Крупный шрифт</span>
+                    <span class="switch-track font-track">
+                      <span class="switch-thumb"></span>
+                    </span>
+                  </label>
+                </div>
+              </details>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+<style>
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+  }
+  .modal-backdrop.active {
+    display: flex;
+  }
+  .modal-window {
+    background: var(--card-bg, #ffffff);
+    color: var(--text-color, #1a1a1a);
+    max-width: 500px;
+    width: 100%;
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+  .modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .modal-top h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+  .modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    line-height: 1;
+    color: #888;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+  .modal-close:hover {
+    color: #d92638;
+  }
+  .modal-photo {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    display: block;
+  }
+  .modal-desc {
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: var(--text-muted, #555555);
+    margin: 0 0 16px 0;
+  }
+  .modal-specs-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 0.88rem;
+  }
+  .modal-specs-table tr {
+    border-bottom: 1px solid var(--border-color, #eeeeee);
+  }
+  .modal-specs-table tr:last-child {
+    border-bottom: none;
+  }
+  .modal-specs-table td {
+    padding: 10px 4px;
+    vertical-align: top;
+    line-height: 1.35;
+  }
+  .modal-specs-table td:first-child {
+    color: var(--text-muted, #777777);
+    width: 40%;
+    padding-right: 12px;
+  }
+  .modal-specs-table td:last-child {
+    font-weight: 500;
+    color: var(--text-color, #1a1a1a);
+  }
+  .modal-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color, #eeeeee);
+  }
+  .modal-price {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #d92638;
+  }
+  .modal-test-btn {
+    background: #d92638;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: background 0.2s;
+  }
+  .modal-test-btn:hover {
+    background: #b81d2d;
+  }
+</style>
+
+
+
+    <main class="container">
+      <h1>Каталог автомобилей в наличии</h1>
+      <p>Нажмите «Подробнее» у любой модели, чтобы изучить полные характеристики и комплектацию.</p>
+
+      <div class="grid">
+        <!-- 1 -->
+        <article class="card">
+          <div class="card-img-wrap">
+            <span class="badge">Хит продаж</span>
+            <img src="https://avatars.avto.ru/get-autoru-vos/21020305/e89026245b4d70174fa7a474d3cc6c6c/1200x900" alt="Bavaria M340i xDrive">
+          </div>
+          <div class="card-body">
+            <h3>Bavaria M340i xDrive</h3>
+            <ul>
+              <li>3.0 л, бензин (374 л.с.)</li>
+              <li>Автомат, полный привод</li>
+              <li>2025 год</li>
+            </ul>
+            <div class="price">6 490 000 ₽</div>
+            <div class="card-actions">
+              <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
+              <a href="contacts.html?car=Bavaria%20M340i%20xDrive" class="btn">Забронировать</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="card">
+          <div class="card-img-wrap">
+            <span class="badge">Новинка 2026</span>
+            <img src="https://avatars.avto.ru/get-autoru-vos/14916128/167e32b5ad6b8931a66175852279d7b2/1200x900" alt="Nordic XC90 Hybrid">
+          </div>
+          <div class="card-body">
+            <h3>Nordic XC90 Hybrid</h3>
+            <ul>
+              <li>2.0 л, гибрид (310 л.с.)</li>
+              <li>Автомат, полный привод</li>
+              <li>2026 год</li>
+            </ul>
+            <div class="price">7 250 000 ₽</div>
+            <div class="card-actions">
+              <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
+              <a href="contacts.html?car=Nordic%20XC90%20Hybrid" class="btn">Забронировать</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="card">
+          <div class="card-img-wrap">
+            <span class="badge">Электро</span>
+            <img src="https://avatars.avto.ru/get-autoru-vos/2172754/68b03594cbc70004372b3b07edf9c74f/1200x900" alt="Electro Model S Plaid">
+          </div>
+          <div class="card-body">
+            <h3>Electro Model S Plaid</h3>
+            <ul>
+              <li>Запас хода: до 620 км</li>
+              <li>Разгон 0–100 км/ч: 2.4 сек</li>
+              <li>2026 год</li>
+            </ul>
+            <div class="price">8 100 000 ₽</div>
+            <div class="card-actions">
+              <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
+              <a href="contacts.html?car=Electro%20Model%20S%20Plaid" class="btn">Забронировать</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="card">
+          <div class="card-img-wrap">
+            <span class="badge">Спорт</span>
+            <img src="https://autoreview.ru/images/gallery/Новости/2022/October/19/porsche-911-carrera-t3.jpg" alt="Stuttgart 911 Carrera">
+          </div>
+          <div class="card-body">
+            <h3>Stuttgart 911 Carrera</h3>
+            <ul>
+              <li>3.0 л, битурбо (385 л.с.)</li>
+              <li>Робот PDK, задний привод</li>
+              <li>2025 год</li>
+            </ul>
+            <div class="price">14 500 000 ₽</div>
+            <div class="card-actions">
+              <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
+              <a href="contacts.html?car=Stuttgart%20911%20Carrera" class="btn">Забронировать</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="card">
+          <div class="card-img-wrap">
+            <span class="badge">Внедорожник</span>
+            <img src="https://im2.kommersant.ru/Issues.photo/AUTO_News/2022/11/14/KMO_152985_09754_1_t218_113137.jpg" alt="Apex Cruiser 300 GR">
+          </div>
+          <div class="card-body">
+            <h3>Apex Cruiser 300 GR</h3>
+            <ul>
+              <li>3.5 л, V6 бензин (415 л.с.)</li>
+              <li>Автомат, полный привод 4WD</li>
+              <li>2025 год</li>
+            </ul>
+            <div class="price">11 200 000 ₽</div>
+            <div class="card-actions">
+              <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
+              <a href="contacts.html?car=Apex%20Cruiser%20300%20GR" class="btn">Забронировать</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="card">
+          <div class="card-img-wrap">
+            <span class="badge">Бизнес-класс</span>
+            <img src="https://avatars.mds.yandex.net/i?id=3ffd274653a40bda823142a5ae96dad9_l-10595433-images-thumbs&n=13" alt="Prime E300 AMG Line">
+          </div>
+          <div class="card-body">
+            <h3>Prime E300 AMG Line</h3>
+            <ul>
+              <li>2.0 л, турбо (258 л.с.)</li>
+              <li>Автомат 9G-Tronic, полный привод</li>
+              <li>2026 год</li>
+            </ul>
+            <div class="price">7 890 000 ₽</div>
+            <div class="card-actions">
+              <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
+              <a href="contacts.html?car=Prime%20E300%20AMG%20Line" class="btn">Забронировать</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7 -->
+        <article class="card">
+          <div class="card-img-wrap">
+            <span class="badge">Выгода 150 000 ₽</span>
+            <img src="https://i.ytimg.com/vi/ezu-hTNfPsE/maxresdefault.jpg" alt="City Sedan Prestige">
+          </div>
+          <div class="card-body">
+            <h3>City Sedan Prestige 2.5</h3>
+            <ul>
+              <li>2.5 л, бензин (200 л.с.)</li>
+              <li>Автомат, передний привод</li>
+              <li>2025 год</li>
+            </ul>
+            <div class="price">3 950 000 ₽</div>
+            <div class="card-actions">
+              <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
+              <a href="contacts.html?car=City%20Sedan%20Prestige%202.5" class="btn">Забронировать</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8 -->
+        <article class="card">
+          <div class="card-img-wrap">
+            <span class="badge">Кроссовер</span>
+            <img src="https://avatars.avto.ru/get-autoru-vos/1986206/dbad14215d92505c6640bba23f032c54/1200x900" alt="Ingolstadt Q8 Quattro">
+          </div>
+          <div class="card-body">
+            <h3>Ingolstadt Q8 Quattro</h3>
+            <ul>
+              <li>3.0 л, дизель (286 л.с.)</li>
+              <li>Автомат, полный привод</li>
+              <li>2025 год</li>
+            </ul>
+            <div class="price">9 450 000 ₽</div>
+            <div class="card-actions">
+              <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
+              <a href="contacts.html?car=Ingolstadt%20Q8%20Quattro" class="btn">Забронировать</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9 -->
+        <article class="card">
+          <div class="card-img-wrap">
+            <span class="badge">Эксклюзив</span>
+            <img src="https://avatars.mds.yandex.net/i?id=7cfb017e83dda8bcce75109a3af70134_l-5236157-images-thumbs&n=13" alt="Marinelli GT Spider">
+          </div>
+          <div class="card-body">
+            <h3>Marinelli GT Spider</h3>
+            <ul>
+              <li>3.9 л, V8 битурбо (720 л.с.)</li>
+              <li>Робот F1, задний привод</li>
+              <li>2025 год</li>
+            </ul>
+            <div class="price">24 900 000 ₽</div>
+            <div class="card-actions">
+              
+
+              
+              
+            <div class="card-actions">
+              <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
+              <a href="contacts.html" class="btn">Тест-драйв</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- Модальное окно (мини-окошко) -->
+    <div id="carModalBackdrop" class="modal-backdrop" onclick="closeModalOnBackdrop(event)">
+  <div class="modal-window">
+    <div class="modal-top">
+      <h3 id="modalCarTitle">Название авто</h3>
+      <button type="button" class="modal-close" onclick="closeCarModal()">&times;</button>
+    </div>
+    <img id="modalCarImg" class="modal-photo" src="" alt="Фото автомобиля">
+    <p id="modalCarDesc" class="modal-desc"></p>
+    <table class="modal-specs-table">
+      <tbody id="modalSpecsBody"></tbody>
+    </table>
+    <div class="modal-bottom">
+      <div id="modalCarPrice" class="modal-price">0 ₽</div>
+      <a href="contacts.html" class="modal-test-btn">Тест-драйв</a>
+    </div>
+  </div>
+</div>
+
+
+  <script>
+  const catalogCarsData = {
+    "Bavaria M340i xDrive": {
+      year: "2025",
+      desc: "Спортивный седан с рядным 6-цилиндровым турбомотором, адаптивной подвеской М и полным приводом.",
+      specs: [
+        ["Двигатель", "3.0 л, бензин TwinPower Turbo (374 л.с.)"],
+        ["Разгон 0–100 км/ч", "4.4 секунды"],
+        ["Макс. скорость", "250 км/ч"],
+        ["Коробка передач", "8-ступенчатый спортивный автомат"],
+        ["Расход топлива", "7.8 л / 100 км"],
+        ["Гарантия", "5 лет или 150 000 км пробега"],
+        ["Оснащение", "Лазерные фары, Harman Kardon, проекция на стекло, кожа Vernasca"]
+      ]
+    },
+    "Nordic XC90 Hybrid": {
+      year: "2026",
+      desc: "Флагманский 7-местный семейный кроссовер с экономичной гибридной установкой и высшим рейтингом безопасности.",
+      specs: [
+        ["Двигатель", "2.0 л, гибрид T8 Recharge (310 л.с.)"],
+        ["Разгон 0–100 км/ч", "5.8 секунды"],
+        ["Запас хода на электро", "до 70 км"],
+        ["Коробка передач", "8-ступенчатый автомат, полный привод AWD"],
+        ["Расход топлива", "2.5 л / 100 км (смешанный цикл)"],
+        ["Гарантия", "5 лет или 150 000 км пробега"],
+        ["Оснащение", "Пневмоподвеска, кожа Nappa, камеры 360°, автопилот Pilot Assist"]
+      ]
+    },
+    "Electro Model S Plaid": {
+      year: "2026",
+      desc: "Трёхмоторный электрический лифтбек с рекордной динамикой разгона, автопилотом и панорамной стеклянной крышей.",
+      specs: [
+        ["Силовая установка", "3 электромотора (1020 л.с.)"],
+        ["Разгон 0–100 км/ч", "2.4 секунды"],
+        ["Макс. скорость", "322 км/ч"],
+        ["Запас хода", "до 620 км на одном заряде"],
+        ["Быстрая зарядка", "до 80% за 25 минут (Supercharger)"],
+        ["Гарантия", "8 лет на батарею и электропривод"],
+        ["Оснащение", "Автопилот, штурвал Yoke, экран 17\", аудиосистема 22 динамика"]
+      ]
+    },
+    "Stuttgart 911 Carrera": {
+      year: "2025",
+      desc: "Легендарное спортивное купе с оппозитным битурбо-двигателем, прецизионной управляемостью и классическим силуэтом.",
+      specs: [
+        ["Двигатель", "3.0 л, оппозитный битурбо (385 л.с.)"],
+        ["Разгон 0–100 км/ч", "4.0 секунды (Sport Chrono)"],
+        ["Макс. скорость", "293 км/ч"],
+        ["Коробка передач", "8-ступенчатый робот PDK, задний привод"],
+        ["Расход топлива", "9.4 л / 100 км"],
+        ["Гарантия", "4 года без ограничения пробега"],
+        ["Оснащение", "Спортивный выхлоп, матричные фары, отделка алькантарой"]
+      ]
+    },
+    "Apex Cruiser 300 GR": {
+      year: "2025",
+      desc: "Рамный полноприводный внедорожник в версии GR Sport с тремя блокировками дифференциалов и адаптивной подвеской.",
+      specs: [
+        ["Двигатель", "3.5 л, V6 Twin-Turbo бензин (415 л.с.)"],
+        ["Разгон 0–100 км/ч", "6.7 секунды"],
+        ["Клиренс", "235 мм (глубина брода до 700 мм)"],
+        ["Коробка передач", "10-ступенчатый автомат, полный привод 4WD"],
+        ["Расход топлива", "12.1 л / 100 км"],
+        ["Гарантия", "5 лет или 150 000 км пробега"],
+        ["Оснащение", "Подвеска E-KDSS, 4-зонный климат, JBL, холодильник"]
+      ]
+    },
+    "Prime E300 AMG Line": {
+      year: "2026",
+      desc: "Представительский седан бизнес-класса в стайлинге AMG Line с плавным ходом и премиальной шумоизоляцией.",
+      specs: [
+        ["Двигатель", "2.0 л, турбо + мягкий гибрид (258 л.с.)"],
+        ["Разгон 0–100 км/ч", "6.2 секунды"],
+        ["Макс. скорость", "250 км/ч"],
+        ["Коробка передач", "9-ступенчатый автомат 9G-Tronic, 4MATIC"],
+        ["Расход топлива", "7.1 л / 100 км"],
+        ["Гарантия", "5 лет или 150 000 км пробега"],
+        ["Оснащение", "Доводчики дверей, пневмоподвеска, проекция, Burmester"]
+      ]
+    },
+    "City Sedan Prestige 2.5": {
+      year: "2025",
+      desc: "Надёжный и комфортный седан для города и трассы с атмосферным двигателем, просторным салоном и богатым оснащением.",
+      specs: [
+        ["Двигатель", "2.5 л, атмосферный бензин (200 л.с.)"],
+        ["Разгон 0–100 км/ч", "8.7 секунды"],
+        ["Макс. скорость", "210 км/ч"],
+        ["Коробка передач", "8-ступенчатый автомат, передний привод"],
+        ["Расход топлива", "6.8 л / 100 км (АИ-92 / АИ-95)"],
+        ["Гарантия", "5 лет или 150 000 км пробега"],
+        ["Оснащение", "Полный зимний пакет, Apple CarPlay, камеры кругового обзора"]
+      ]
+    },
+    "Ingolstadt Q8 Quattro": {
+      year: "2025",
+      desc: "Премиальный купе-кроссовер с тяговитым дизельным двигателем V6, полным приводом quattro и матричной оптикой.",
+      specs: [
+        ["Двигатель", "3.0 л, V6 TDI дизель (286 л.с., 600 Н·м)"],
+        ["Разгон 0–100 км/ч", "6.1 секунды"],
+        ["Макс. скорость", "241 км/ч"],
+        ["Коробка передач", "8-ступенчатый автомат Tiptronic, quattro"],
+        ["Расход топлива", "7.0 л / 100 км"],
+        ["Гарантия", "5 лет или 150 000 км пробега"],
+        ["Оснащение", "Пневмоподвеска, подруливающая задняя ось, Bang & Olufsen"]
+      ]
+    },
+    "Marinelli GT Spider": {
+      year: "2025",
+      desc: "Эксклюзивный среднемоторный суперкар со складной жёсткой крышей, карбоновым монококом и гоночной аэродинамикой.",
+      specs: [
+        ["Двигатель", "3.9 л, V8 битурбо (720 л.с.)"],
+        ["Разгон 0–100 км/ч", "2.9 секунды"],
+        ["Макс. скорость", "340 км/ч"],
+        ["Коробка передач", "7-ступенчатый робот F1, задний привод"],
+        ["Расход топлива", "11.4 л / 100 км"],
+        ["Гарантия", "Сервисная программа AutoDrive Exclusive"],
+        ["Оснащение", "Карбон-керамические тормоза, телеметрия, отделка карбоном"]
+      ]
+    }
+  };
+
+  function openCarDetails(button) {
+    const card = button.closest('.card');
+    const rawTitle = card.querySelector('h3').textContent.trim();
+    const imgSrc = card.querySelector('img').src;
+    const price = card.querySelector('.price').textContent.trim();
+
+    const car = catalogCarsData[rawTitle];
+    const displayTitle = car ? `${rawTitle} (${car.year})` : rawTitle;
+
+    document.getElementById('modalCarTitle').textContent = displayTitle;
+    document.getElementById('modalCarImg').src = imgSrc;
+    document.getElementById('modalCarPrice').textContent = price;
+
+    const tbody = document.getElementById('modalSpecsBody');
+    tbody.innerHTML = '';
+
+    if (car) {
+      document.getElementById('modalCarDesc').textContent = car.desc;
+      car.specs.forEach(([label, value]) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${label}</td><td>${value}</td>`;
+        tbody.appendChild(tr);
+      });
+    } else {
+      document.getElementById('modalCarDesc').textContent = 'Автомобиль в наличии в автосалоне AutoDrive.';
+      card.querySelectorAll('ul li').forEach(li => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>Характеристика</td><td>${li.textContent}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('carModalBackdrop').classList.add('active');
+  }
+
+  function closeCarModal() {
+    document.getElementById('carModalBackdrop').classList.remove('active');
+  }
+
+  function closeModalOnBackdrop(event) {
+    if (event.target.id === 'carModalBackdrop') {
+      closeCarModal();
+    }
+  }
+</script>
+
+<script>
+  (function () {
+    const themeToggle = document.getElementById('theme-toggle');
+    const fontToggle = document.getElementById('font-toggle');
+
+    // 1. Включаем сохранённые настройки при открытии страницы
+    if (themeToggle && localStorage.getItem('autodrive_theme') === 'dark') {
+      themeToggle.checked = true;
+    }
+    if (fontToggle && localStorage.getItem('autodrive_font') === 'large') {
+      fontToggle.checked = true;
+    }
+
+    // 2. Сохраняем выбор при переключении тумблеров
+    if (themeToggle) {
+      themeToggle.addEventListener('change', function () {
+        localStorage.setItem('autodrive_theme', this.checked ? 'dark' : 'light');
+      });
+    }
+    if (fontToggle) {
+      fontToggle.addEventListener('change', function () {
+        localStorage.setItem('autodrive_font', this.checked ? 'large' : 'normal');
+      });
+    }
+  })();
+</script>
+
+
+
+
+              
+              

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>О салоне — AutoDrive</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="settings.js"></script>
+</head>
+<body>
+
+  <input type="checkbox" id="theme-toggle" class="setting-checkbox">
+  <input type="checkbox" id="font-toggle" class="setting-checkbox">
+
+  <div class="page-wrapper">
+    <header>
+      <div class="container header-inner">
+        <a href="index.html" class="logo">AUTO<span>DRIVE</span></a>
+        <nav>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог авто</a></li>
+            <li><a href="services.html">Услуги и кредит</a></li>
+            <li><a href="about.html" class="active">О салоне</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+            <li>
+              <details class="settings-menu">
+                <summary>⚙ Настройки</summary>
+                <div class="settings-dropdown">
+                  <div class="settings-title">Оформление сайта</div>
+                  <label for="theme-toggle" class="switch-label">
+                    <span>Тёмная тема</span>
+                    <span class="switch-track theme-track"><span class="switch-thumb"></span></span>
+                  </label>
+                  <label for="font-toggle" class="switch-label">
+                    <span>Крупный шрифт</span>
+                    <span class="switch-track font-track"><span class="switch-thumb"></span></span>
+                  </label>
+                </div>
+              </details>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <h1>О дилерском центре AutoDrive</h1>
+      <p>Более 14 лет помогаем клиентам выбирать надёжные автомобили с прозрачной историей и официальной гарантией.</p>
+
+      <div class="grid" style="margin-top: 25px;">
+        <div class="card">
+          <div class="card-body">
+            <h3>14+ лет на рынке</h3>
+            <p>С 2012 года мы выдали более 18 500 новых автомобилей и автомобилей с проверенным пробегом.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3>Проверка по 110 пунктам</h3>
+            <p>Каждый автомобиль проходит полную техническую диагностику, проверку геометрии кузова и юридической чистоты.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3>Собственный техцентр</h3>
+            <p>Сертифицированное сервисное обслуживание, оригинальные запчасти в наличии и гарантийная поддержка.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 28px;">
+        <div class="card-body">
+          <h2>Почему выбирают AutoDrive</h2>
+          <ul style="margin-top: 12px; line-height: 1.8;">
+            <li>Более 120 автомобилей в наличии на крытой площадке в Москве</li>
+            <li>Оформление кредита и страхования КАСКО/ОСАГО за 40 минут по двум документам</li>
+            <li>Честная оценка вашего автомобиля по программе Trade-In без скрытых комиссий</li>
+            <li>Бесплатный тест-драйв любой понравившейся модели в день обращения</li>
+          </ul>
+          <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="catalog.html" class="btn">Перейти в каталог</a>
+            <a href="contacts.html" class="btn-outline">Записаться на визит</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container footer-grid">
+        <div>
+          <h3>AutoDrive</h3>
+          <p>Официальный дилерский центр. Продажа и обслуживание автомобилей с 2012 года.</p>
+        </div>
+        <div>
+          <h3>Навигация</h3>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог авто</a></li>
+            <li><a href="services.html">Услуги и кредит</a></li>
+            <li><a href="about.html">О салоне</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Контакты</h3>
+          <ul>
+            <li>г. Москва, Ленинградское ш., д. 45</li>
+            <li>Телефон: +7 (495) 123-45-67</li>
+            <li>Ежедневно с 09:00 до 21:00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="container" style="text-align: center; margin-top: 25px; font-size: 0.85rem;">
+        © 2026 Автосалон AutoDrive. Все права защищены.
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>

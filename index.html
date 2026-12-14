@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoDrive</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="settings.js"></script>
+</head>
+
+<body>
+
+  <input type="checkbox" id="theme-toggle" class="setting-checkbox">
+  <input type="checkbox" id="font-toggle" class="setting-checkbox">
+
+  <div class="page-wrapper">
+    <header>
+      <div class="container header-inner">
+        <a href="index.html" class="logo">AUTO<span>DRIVE</span></a>
+        <nav>
+          <ul>
+            <li><a href="index.html" class="active">Главная</a></li>
+            <li><a href="catalog.html">Каталог авто</a></li>
+            <li><a href="services.html">Услуги и кредит</a></li>
+            <li><a href="about.html">О салоне</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+            <li>
+              <details class="settings-menu">
+                <summary>⚙️ Настройки</summary>
+                <div class="settings-dropdown">
+                  <div class="settings-title">Оформление сайта</div>
+                  <label for="theme-toggle" class="switch-label">
+                    <span>Тёмная тема</span>
+                    <span class="switch-track theme-track">
+                      <span class="switch-thumb"></span>
+                    </span>
+                  </label>
+                  <label for="font-toggle" class="switch-label">
+                    <span>Крупный шрифт</span>
+                    <span class="switch-track font-track">
+                      <span class="switch-thumb"></span>
+                    </span>
+                  </label>
+                </div>
+              </details>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero" style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(136, 19, 55, 0.7)), url('https://avatars.avto.ru/get-autoru-vos/21020305/e89026245b4d70174fa7a474d3cc6c6c/1200x900') center/cover no-repeat;">
+        <h1>Ваш новый автомобиль ждёт вас в AutoDrive</h1>
+        <p>Более 120 новых автомобилей и моделей с пробегом в наличии с официальной гарантией и выгодным трейд-ин.</p>
+        <a href="catalog.html" class="btn">Перейти в каталог</a>
+      </section>
+
+      <section class="content-box">
+        <h2>Почему выбирают наш автосалон</h2>
+        <ul>
+          <li><strong>Официальная гарантия:</strong> до 5 лет или 150 000 км пробега на все новые машины.</li>
+          <li><strong>Быстрое оформление:</strong> выдача автомобиля с полным пакетом документов за 2 часа.</li>
+          <li><strong>Выгодный Trade-In:</strong> скидка до 250 000 ₽ при обмене вашего старого авто.</li>
+          <li><strong>Честная диагностика:</strong> проверка по 110 пунктам перед продажей.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Популярные предложения месяца</h2>
+        <div class="grid">
+          <article class="card">
+            <div class="card-img-wrap">
+              <span class="badge">Хит продаж</span>
+              <img src="https://avatars.avto.ru/get-autoru-vos/21020305/e89026245b4d70174fa7a474d3cc6c6c/1200x900" alt="Bavaria M340i xDrive">
+            </div>
+            <div class="card-body">
+              <h3>Bavaria M340i xDrive</h3>
+              <ul>
+                <li>Двигатель: 3.0 л, бензин (374 л.с.)</li>
+                <li>Коробка: Автомат, полный привод</li>
+                <li>Год выпуска: 2025</li>
+              </ul>
+              <div class="price">6 490 000 ₽</div>
+              <div class="card-actions">
+                <button type="button" class="btn-outline" onclick="openCarModal(this, 'm340i')">Подробнее</button>
+                <a href="contacts.html?car=Bavaria%20M340i%20xDrive" class="btn">Тест-драйв</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-img-wrap">
+              <span class="badge">Новинка 2026</span>
+              <img src="https://avatars.avto.ru/get-autoru-vos/14916128/167e32b5ad6b8931a66175852279d7b2/1200x900" alt="Nordic XC90 Hybrid">
+            </div>
+            <div class="card-body">
+              <h3>Nordic XC90 Hybrid</h3>
+              <ul>
+                <li>Двигатель: 2.0 л, гибрид (310 л.с.)</li>
+                <li>Коробка: Автомат, полный привод</li>
+                <li>Год выпуска: 2026</li>
+              </ul>
+              <div class="price">7 250 000 ₽</div>
+              <div class="card-actions">
+                <button type="button" class="btn-outline" onclick="openCarModal(this, 'xc90')">Подробнее</button>
+                <a href="contacts.html?car=Nordic%20XC90%20Hybrid" class="btn">Тест-драйв</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-img-wrap">
+              <span class="badge">Электро</span>
+              <img src="https://avatars.avto.ru/get-autoru-vos/2172754/68b03594cbc70004372b3b07edf9c74f/1200x900" alt="Electro Model S Plaid">
+            </div>
+            <div class="card-body">
+              <h3>Electro Model S Plaid</h3>
+              <ul>
+                <li>Запас хода: до 620 км на одном заряде</li>
+                <li>Разгон 0–100 км/ч: 2.4 сек</li>
+                <li>Год выпуска: 2026</li>
+              </ul>
+              <div class="price">8 100 000 ₽</div>
+              <div class="card-actions">
+                <button type="button" class="btn-outline" onclick="openCarModal(this, 'models')">Подробнее</button>
+                <a href="contacts.html?car=Electro%20Model%20S%20Plaid" class="btn">Тест-драйв</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      
+    </main>
+
+    <!-- Компактное модальное окно -->
+    <div id="car-modal" class="modal-backdrop" onclick="if(event.target === this) closeCarModal()">
+      <div class="modal-window">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 id="modal-title" style="margin:0; font-size:1.25rem;">Название авто</h3>
+          <button type="button" onclick="closeCarModal()" style="background:none; border:none; font-size:26px; cursor:pointer; color:var(--text-muted); line-height:1;">&times;</button>
+        </div>
+        <img id="modal-img" src="" alt="Фото автомобиля">
+        <p id="modal-desc" style="font-size:0.92rem; margin-bottom:12px;"></p>
+        <table class="specs-table" id="modal-specs" style="width:100%; font-size:0.88rem; margin-bottom:15px;"></table>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:12px;">
+          <div class="price" id="modal-price" style="margin:0; font-size:1.25rem;"></div>
+          <a id="modal-book-link" href="contacts.html" class="btn" style="padding:10px 18px; font-size:0.9rem;">Тест-драйв</a>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h3>AutoDrive</h3>
+            <p>Официальный дилерский центр. Продажа и обслуживание автомобилей с 2012 года.</p>
+          </div>
+          <div>
+            <h3>Навигация</h3>
+            <ul>
+              <li><a href="index.html">Главная</a></li>
+              <li><a href="catalog.html">Каталог авто</a></li>
+              <li><a href="services.html">Услуги и кредит</a></li>
+              <li><a href="about.html">О салоне</a></li>
+              <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Контакты</h3>
+            <ul>
+              <li>г. Москва, Ленинградское ш., д. 45</li>
+              <li>Телефон: +7 (495) 123-45-67</li>
+              <li>Ежедневно с 09:00 до 21:00</li>
+            </ul>
+          </div>
+        </div>
+        <div class="copyright">&copy; 2026 Автосалон AutoDrive. Все права защищены.</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const fontToggle = document.getElementById('font-toggle');
+
+    function loadSettings() {
+      let state = {};
+      try { state = JSON.parse(window.name || '{}'); } catch (e) {}
+      if (state.theme === 'dark') themeToggle.checked = true;
+      if (state.font === 'large') fontToggle.checked = true;
+    }
+
+    function saveSettings() {
+      window.name = JSON.stringify({
+        theme: themeToggle.checked ? 'dark' : 'light',
+        font: fontToggle.checked ? 'large' : 'normal'
+      });
+    }
+
+    loadSettings();
+    themeToggle.addEventListener('change', saveSettings);
+    fontToggle.addEventListener('change', saveSettings);
+
+       const carDetails = {
+      m340i: {
+        title: 'Bavaria M340i xDrive (2025)',
+        desc: 'Спортивный седан с рядным 6-цилиндровым турбомотором, адаптивной подвеской M и полным приводом.',
+        price: '6 490 000 ₽',
+        specs: [
+          ['Двигатель', '3.0 л, бензин TwinPower Turbo (374 л.с.)'],
+          ['Разгон 0–100 км/ч', '4.4 секунды'],
+          ['Макс. скорость', '250 км/ч'],
+          ['Коробка передач', '8-ступенчатый спортивный автомат'],
+          ['Расход топлива', '7.8 л / 100 км'],
+          ['Гарантия', '5 лет или 150 000 км пробега'],
+          ['Оснащение', 'Лазерные фары, Harman Kardon, проекция на стекло, кожа Vernasca']
+        ]
+      },
+      xc90: {
+        title: 'Nordic XC90 Hybrid (2026)',
+        desc: 'Флагманский 7-местный кроссовер со скандинавским интерьером, пневмоподвеской и системами безопасности.',
+        price: '7 250 000 ₽',
+        specs: [
+          ['Двигатель', '2.0 л, турбо + гибрид (310 л.с.)'],
+          ['Разгон 0–100 км/ч', '6.7 секунды'],
+          ['Привод', 'Постоянный полный привод AWD'],
+          ['Салон', '7 мест, кожа Nappa, массаж и вентиляция кресел'],
+          ['Гарантия', '5 лет или 150 000 км пробега'],
+          ['Оснащение', 'Пневмоподвеска, камеры 360°, панорамная крыша, Pilot Assist']
+        ]
+      },
+      models: {
+        title: 'Electro Model S Plaid (2026)',
+        desc: 'Электрический лифтбек с тремя моторами, моментальным ускорением и продвинутым автопилотом.',
+        price: '8 100 000 ₽',
+        specs: [
+          ['Мощность', '3 электромотора, 1020 л.с.'],
+          ['Запас хода', 'До 620 км (батарея 100 кВт·ч)'],
+          ['Разгон 0–100 км/ч', '2.4 секунды'],
+          ['Макс. скорость', '322 км/ч'],
+          ['Быстрая зарядка', 'С 10% до 80% за 25 минут'],
+          ['Гарантия на батарею', '8 лет или 240 000 км'],
+          ['Оснащение', 'Экран 17", дисплей для задних пассажиров, тепловой насос']
+        ]
+      }
+    };
+
+    function openCarModal(btn, key) {
+      const info = carDetails[key];
+      if (!info) return;
+      const cardImgSrc = btn.closest('.card').querySelector('img').src;
+
+      document.getElementById('modal-title').textContent = info.title;
+      document.getElementById('modal-img').src = cardImgSrc;
+      document.getElementById('modal-desc').textContent = info.desc;
+      document.getElementById('modal-price').textContent = info.price;
+      document.getElementById('modal-book-link').href = 'contacts.html?car=' + encodeURIComponent(info.title);
+
+      const table = document.getElementById('modal-specs');
+      table.innerHTML = '';
+      info.specs.forEach(function(row) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + row[0] + '</td><td>' + row[1] + '</td>';
+        table.appendChild(tr);
+      });
+
+      document.getElementById('car-modal').classList.add('active');
+    }
+
+    function closeCarModal() {
+      document.getElementById('car-modal').classList.remove('active');
+    }
+  </script>
+</body>
+</html>
+
+<script>
+  (function () {
+    const themeToggle = document.getElementById('theme-toggle');
+    const fontToggle = document.getElementById('font-toggle');
+
+    // 1. Включаем сохранённые настройки при открытии страницы
+    if (themeToggle && localStorage.getItem('autodrive_theme') === 'dark') {
+      themeToggle.checked = true;
+    }
+    if (fontToggle && localStorage.getItem('autodrive_font') === 'large') {
+      fontToggle.checked = true;
+    }
+
+    // 2. Сохраняем выбор при переключении тумблеров
+    if (themeToggle) {
+      themeToggle.addEventListener('change', function () {
+        localStorage.setItem('autodrive_theme', this.checked ? 'dark' : 'light');
+      });
+    }
+    if (fontToggle) {
+      fontToggle.addEventListener('change', function () {
+        localStorage.setItem('autodrive_font', this.checked ? 'large' : 'normal');
+      });
+    }
+  })();
+</script>
+
+    

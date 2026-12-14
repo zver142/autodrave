@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoDrive</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="settings.js"></script>
+</head>
+
+  <style>
+    .contacts-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 24px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 860px) {
+      .contacts-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-panel {
+      background: var(--card-bg, #ffffff);
+      border: 1px solid var(--border-color, #e1e4e8);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-panel h2 {
+      margin: 0 0 18px 0;
+      font-size: 1.45rem;
+    }
+
+    /* Стили формы */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-color);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color, #d0d7de);
+      background: var(--bg-color, #f6f8fa);
+      color: var(--text-color);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #d92638;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 13px;
+      background: #d92638;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: auto;
+      transition: background 0.2s;
+    }
+
+    .submit-btn:hover {
+      background: #b81d2d;
+    }
+
+    /* Стили красивых плашек контактов без карты */
+    .contact-cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .contact-item-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--bg-color, rgba(128, 128, 128, 0.06));
+      border: 1px solid var(--border-color, rgba(128, 128, 128, 0.15));
+      border-radius: 12px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .contact-item-box:hover {
+      border-color: #d92638;
+      transform: translateX(3px);
+    }
+
+    .contact-icon {
+      font-size: 20px;
+      background: rgba(217, 38, 56, 0.14);
+      color: #d92638;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-info-text {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .contact-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted, #8b949e);
+      font-weight: 600;
+    }
+
+    .contact-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-color);
+      text-decoration: none;
+    }
+
+    .contact-value:hover {
+      color: #d92638;
+    }
+
+    .contact-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted, #8b949e);
+    }
+
+    .salon-perks {
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color, rgba(128, 128, 128, 0.15));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .perk-badge {
+      font-size: 0.85rem;
+      color: var(--text-muted, #8b949e);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .perk-badge span {
+      color: #d92638;
+      font-weight: bold;
+    }
+
+    /* Уведомление об отправке */
+    .success-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(46, 160, 67, 0.15);
+      border: 1px solid rgba(46, 160, 67, 0.4);
+      color: #3fb950;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <input type="checkbox" id="theme-toggle" class="setting-checkbox">
+  <input type="checkbox" id="font-toggle" class="setting-checkbox">
+
+  <div class="page-wrapper">
+    <header>
+      <div class="container header-inner">
+        <a href="index.html" class="logo">AUTO<span>DRIVE</span></a>
+        <nav>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог авто</a></li>
+            <li><a href="services.html">Услуги и кредит</a></li>
+            <li><a href="about.html">О салоне</a></li>
+            <li><a href="contacts.html" class="active">Контакты</a></li>
+            <li>
+              <details class="settings-menu">
+                <summary>⚙ Настройки</summary>
+                <div class="settings-dropdown">
+                  <div class="settings-title">Оформление сайта</div>
+                  <label for="theme-toggle" class="switch-label">
+                    <span>Тёмная тема</span>
+                    <span class="switch-track theme-track"><span class="switch-thumb"></span></span>
+                  </label>
+                  <label for="font-toggle" class="switch-label">
+                    <span>Крупный шрифт</span>
+                    <span class="switch-track font-track"><span class="switch-thumb"></span></span>
+                  </label>
+                </div>
+              </details>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <h1>Контакты и запись в автосалон</h1>
+      <p>Оставьте заявку онлайн или свяжитесь с нами любым удобным способом.</p>
+
+      <div class="contacts-layout">
+        <!-- Левая колонка: Форма записи -->
+        <section class="contact-panel">
+          <h2>Форма записи</h2>
+          <form id="contactForm" onsubmit="submitContactForm(event)">
+            <div class="form-group">
+              <label for="userName">Ваше имя *</label>
+              <input type="text" id="userName" placeholder="Например, Алексей" required>
+            </div>
+
+            <div class="form-group">
+              <label for="userPhone">Номер телефона *</label>
+              <input type="tel" id="userPhone" placeholder="+7 (999) 123-45-67" required>
+            </div>
+
+            <div class="form-group">
+              <label for="userEmail">Ваша электронная почта</label>
+              <input type="email" id="userEmail" placeholder="alexey@mail.ru">
+            </div>
+
+            <div class="form-group">
+              <label for="carInterest">Интересующий автомобиль или услуга</label>
+              <input type="text" id="carInterest" placeholder="Например, Bavaria M340i xDrive">
+            </div>
+
+            <div class="form-group">
+              <label for="userComment">Комментарий или удобное время</label>
+              <textarea id="userComment" rows="3" placeholder="Например: хочу записаться на субботу в 14:00"></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Отправить заявку</button>
+            <div id="successBanner" class="success-banner">
+              ✓ Заявка успешно отправлена! Менеджер свяжется с вами в течение 10 минут.
+            </div>
+          </form>
+        </section>
+
+        <!-- Правая колонка: Наш автосалон (без карты) -->
+        <section class="contact-panel">
+          <h2>Наш автосалон</h2>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin: 0 0 14px 0;">
+            Приезжайте на бесплатный тест-драйв или консультацию по кредиту и трейд-ин.
+          </p>
+
+          <div class="contact-cards-list">
+            <div class="contact-item-box">
+              <div class="contact-icon">📍</div>
+              <div class="contact-info-text">
+                <span class="contact-label">Адрес автосалона</span>
+                <span class="contact-value">г. Москва, Ленинградское ш., д. 45</span>
+                <span class="contact-sub">Метро «Водный стадион», 5 минут пешком</span>
+              </div>
+            </div>
+
+            <div class="contact-item-box">
+              <div class="contact-icon">📞</div>
+              <div class="contact-info-text">
+                <span class="contact-label">Отдел продаж и сервис</span>
+                <a href="tel:+74951234567" class="contact-value">+7 (495) 123-45-67</a>
+                <span class="contact-sub">Звонок бесплатный, отвечаем за 30 секунд</span>
+              </div>
+            </div>
+
+            <div class="contact-item-box">
+              <div class="contact-icon">✉️</div>
+              <div class="contact-info-text">
+                <span class="contact-label">Электронная почта</span>
+                <a href="mailto:info@autodrive-salon.ru" class="contact-value">info@autodrive-salon.ru</a>
+                <span class="contact-sub">Для коммерческих предложений и заявок</span>
+              </div>
+            </div>
+
+            <div class="contact-item-box">
+              <div class="contact-icon">🕒</div>
+              <div class="contact-info-text">
+                <span class="contact-label">Режим работы</span>
+                <span class="contact-value">Ежедневно с 09:00 до 21:00</span>
+                <span class="contact-sub">Работаем без перерывов и выходных</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="salon-perks">
+            <div class="perk-badge"><span>✓</span> Бесплатная парковка</div>
+            <div class="perk-badge"><span>✓</span> Тест-драйв в день визита</div>
+            <div class="perk-badge"><span>✓</span> Лаунж-зона и кофе</div>
+            <div class="perk-badge"><span>✓</span> Оценка авто за 20 мин</div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container footer-grid">
+        <div>
+          <h3>AutoDrive</h3>
+
+          <script>
+  (function () {
+    const themeToggle = document.getElementById('theme-toggle');
+    const fontToggle = document.getElementById('font-toggle');
+
+    // 1. Включаем сохранённые настройки при открытии страницы
+    if (themeToggle && localStorage.getItem('autodrive_theme') === 'dark') {
+      themeToggle.checked = true;
+    }
+    if (fontToggle && localStorage.getItem('autodrive_font') === 'large') {
+      fontToggle.checked = true;
+    }
+
+    // 2. Сохраняем выбор при переключении тумблеров
+    if (themeToggle) {
+      themeToggle.addEventListener('change', function () {
+        localStorage.setItem('autodrive_theme', this.checked ? 'dark' : 'light');
+      });
+    }
+    if (fontToggle) {
+      fontToggle.addEventListener('change', function () {
+        localStorage.setItem('autodrive_font', this.checked ? 'large' : 'normal');
+      });
+    }
+  })();
+</script>
+
+</body>
+<!-- Зелёное окно об успешной отправке заявки -->
+<style>
+  .ok-popup-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 13, 22, 0.78);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+  }
+  .ok-popup-bg.show {
+    display: flex;
+  }
+  .ok-popup-card {
+    background: var(--bg-card, #ffffff);
+    color: var(--text-main, #1e293b);
+    border: 2px solid #22c55e;
+    border-radius: 18px;
+    max-width: 420px;
+    width: 100%;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  }
+  .ok-popup-check {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #16a34a;
+    font-size: 34px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px auto;
+    border: 2px solid #86efac;
+  }
+</style>
+
+<div id="ok-popup" class="ok-popup-bg" onclick="if(event.target === this) this.classList.remove('show')">
+  <div class="ok-popup-card">
+    <div class="ok-popup-check">✓</div>
+    <h3 style="color:#16a34a; font-size:1.4rem; margin-bottom:10px;">Заявка успешно отправлена!</h3>
+    <p id="ok-popup-msg" style="font-size:0.95rem; margin-bottom:20px;">Спасибо! Ваша заявка принята, менеджер свяжется с вами в ближайшее время.</p>
+    <button type="button" onclick="document.getElementById('ok-popup').classList.remove('show')" class="btn" style="width:100%; background:#16a34a;">Отлично</button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const pageForm = document.querySelector('form');
+    const popup = document.getElementById('ok-popup');
+    const popupMsg = document.getElementById('ok-popup-msg');
+
+    if (pageForm && popup) {
+      pageForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const nameField = pageForm.querySelector('input[type="text"]');
+        const clientName = nameField && nameField.value.trim() ? nameField.value.trim() + ', спасибо! ' : 'Спасибо! ';
+        popupMsg.textContent = clientName + 'Ваша заявка успешно отправлена. Менеджер свяжется с вами в течение 15 минут.';
+        popup.classList.add('show');
+        pageForm.reset();
+      });
+    }
+  })();
+</script>
+
+</html>
