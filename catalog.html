@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AutoDrive</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="settings.js"></script>
+  <link rel="stylesheet" href="style/style.css">
+<script src="settings.js"></script>
 </head>
 
 <body>
@@ -170,201 +170,197 @@
       <h1>Каталог автомобилей в наличии</h1>
       <p>Нажмите «Подробнее» у любой модели, чтобы изучить полные характеристики и комплектацию.</p>
 
-      <div class="grid">
-        <!-- 1 -->
-        <article class="card">
-          <div class="card-img-wrap">
-            <span class="badge">Хит продаж</span>
-            <img src="https://avatars.avto.ru/get-autoru-vos/21020305/e89026245b4d70174fa7a474d3cc6c6c/1200x900" alt="Bavaria M340i xDrive">
-          </div>
-          <div class="card-body">
-            <h3>Bavaria M340i xDrive</h3>
-            <ul>
-              <li>3.0 л, бензин (374 л.с.)</li>
-              <li>Автомат, полный привод</li>
-              <li>2025 год</li>
-            </ul>
-            <div class="price">6 490 000 ₽</div>
-            <div class="card-actions">
-              <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
-              <a href="contacts.html?car=Bavaria%20M340i%20xDrive" class="btn">Забронировать</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 2 -->
-        <article class="card">
-          <div class="card-img-wrap">
-            <span class="badge">Новинка 2026</span>
-            <img src="https://avatars.avto.ru/get-autoru-vos/14916128/167e32b5ad6b8931a66175852279d7b2/1200x900" alt="Nordic XC90 Hybrid">
-          </div>
-          <div class="card-body">
-            <h3>Nordic XC90 Hybrid</h3>
-            <ul>
-              <li>2.0 л, гибрид (310 л.с.)</li>
-              <li>Автомат, полный привод</li>
-              <li>2026 год</li>
-            </ul>
-            <div class="price">7 250 000 ₽</div>
-            <div class="card-actions">
-              <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
-              <a href="contacts.html?car=Nordic%20XC90%20Hybrid" class="btn">Забронировать</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 3 -->
-        <article class="card">
-          <div class="card-img-wrap">
-            <span class="badge">Электро</span>
-            <img src="https://avatars.avto.ru/get-autoru-vos/2172754/68b03594cbc70004372b3b07edf9c74f/1200x900" alt="Electro Model S Plaid">
-          </div>
-          <div class="card-body">
-            <h3>Electro Model S Plaid</h3>
-            <ul>
-              <li>Запас хода: до 620 км</li>
-              <li>Разгон 0–100 км/ч: 2.4 сек</li>
-              <li>2026 год</li>
-            </ul>
-            <div class="price">8 100 000 ₽</div>
-            <div class="card-actions">
-              <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
-              <a href="contacts.html?car=Electro%20Model%20S%20Plaid" class="btn">Забронировать</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 4 -->
-        <article class="card">
-          <div class="card-img-wrap">
-            <span class="badge">Спорт</span>
-            <img src="https://autoreview.ru/images/gallery/Новости/2022/October/19/porsche-911-carrera-t3.jpg" alt="Stuttgart 911 Carrera">
-          </div>
-          <div class="card-body">
-            <h3>Stuttgart 911 Carrera</h3>
-            <ul>
-              <li>3.0 л, битурбо (385 л.с.)</li>
-              <li>Робот PDK, задний привод</li>
-              <li>2025 год</li>
-            </ul>
-            <div class="price">14 500 000 ₽</div>
-            <div class="card-actions">
-              <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
-              <a href="contacts.html?car=Stuttgart%20911%20Carrera" class="btn">Забронировать</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 5 -->
-        <article class="card">
-          <div class="card-img-wrap">
-            <span class="badge">Внедорожник</span>
-            <img src="https://im2.kommersant.ru/Issues.photo/AUTO_News/2022/11/14/KMO_152985_09754_1_t218_113137.jpg" alt="Apex Cruiser 300 GR">
-          </div>
-          <div class="card-body">
-            <h3>Apex Cruiser 300 GR</h3>
-            <ul>
-              <li>3.5 л, V6 бензин (415 л.с.)</li>
-              <li>Автомат, полный привод 4WD</li>
-              <li>2025 год</li>
-            </ul>
-            <div class="price">11 200 000 ₽</div>
-            <div class="card-actions">
-              <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
-              <a href="contacts.html?car=Apex%20Cruiser%20300%20GR" class="btn">Забронировать</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 6 -->
-        <article class="card">
-          <div class="card-img-wrap">
-            <span class="badge">Бизнес-класс</span>
-            <img src="https://avatars.mds.yandex.net/i?id=3ffd274653a40bda823142a5ae96dad9_l-10595433-images-thumbs&n=13" alt="Prime E300 AMG Line">
-          </div>
-          <div class="card-body">
-            <h3>Prime E300 AMG Line</h3>
-            <ul>
-              <li>2.0 л, турбо (258 л.с.)</li>
-              <li>Автомат 9G-Tronic, полный привод</li>
-              <li>2026 год</li>
-            </ul>
-            <div class="price">7 890 000 ₽</div>
-            <div class="card-actions">
-              <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
-              <a href="contacts.html?car=Prime%20E300%20AMG%20Line" class="btn">Забронировать</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 7 -->
-        <article class="card">
-          <div class="card-img-wrap">
-            <span class="badge">Выгода 150 000 ₽</span>
-            <img src="https://i.ytimg.com/vi/ezu-hTNfPsE/maxresdefault.jpg" alt="City Sedan Prestige">
-          </div>
-          <div class="card-body">
-            <h3>City Sedan Prestige 2.5</h3>
-            <ul>
-              <li>2.5 л, бензин (200 л.с.)</li>
-              <li>Автомат, передний привод</li>
-              <li>2025 год</li>
-            </ul>
-            <div class="price">3 950 000 ₽</div>
-            <div class="card-actions">
-              <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
-              <a href="contacts.html?car=City%20Sedan%20Prestige%202.5" class="btn">Забронировать</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 8 -->
-        <article class="card">
-          <div class="card-img-wrap">
-            <span class="badge">Кроссовер</span>
-            <img src="https://avatars.avto.ru/get-autoru-vos/1986206/dbad14215d92505c6640bba23f032c54/1200x900" alt="Ingolstadt Q8 Quattro">
-          </div>
-          <div class="card-body">
-            <h3>Ingolstadt Q8 Quattro</h3>
-            <ul>
-              <li>3.0 л, дизель (286 л.с.)</li>
-              <li>Автомат, полный привод</li>
-              <li>2025 год</li>
-            </ul>
-            <div class="price">9 450 000 ₽</div>
-            <div class="card-actions">
-              <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
-              <a href="contacts.html?car=Ingolstadt%20Q8%20Quattro" class="btn">Забронировать</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 9 -->
-        <article class="card">
-          <div class="card-img-wrap">
-            <span class="badge">Эксклюзив</span>
-            <img src="https://avatars.mds.yandex.net/i?id=7cfb017e83dda8bcce75109a3af70134_l-5236157-images-thumbs&n=13" alt="Marinelli GT Spider">
-          </div>
-          <div class="card-body">
-            <h3>Marinelli GT Spider</h3>
-            <ul>
-              <li>3.9 л, V8 битурбо (720 л.с.)</li>
-              <li>Робот F1, задний привод</li>
-              <li>2025 год</li>
-            </ul>
-            <div class="price">24 900 000 ₽</div>
-            <div class="card-actions">
-              
-
-              
-              
-            <div class="card-actions">
-              <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
-              <a href="contacts.html" class="btn">Тест-драйв</a>
-            </div>
-          </div>
-        </article>
+    <div class="grid">
+  <!-- 1. Bavaria M340i xDrive -->
+  <article class="card">
+    <div class="card-img-wrap">
+      <span class="badge">Хит продаж</span>
+      <img src="img/bmw.jpg" alt="Bavaria M340i xDrive">
+    </div>
+    <div class="card-body">
+      <h3>Bavaria M340i xDrive</h3>
+      <ul>
+        <li>3.0 л, бензин (374 л.с.)</li>
+        <li>Автомат, полный привод</li>
+        <li>2025 год</li>
+      </ul>
+      <div class="price">6 490 000 ₽</div>
+      <div class="card-actions">
+        <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
+        <a href="contacts.html" class="btn">Забронировать</a>
       </div>
+    </div>
+  </article>
+
+  <!-- 2. Nordic XC90 Hybrid -->
+  <article class="card">
+    <div class="card-img-wrap">
+      <span class="badge">Новинка 2026</span>
+      <img src="img/fwq.jpg" alt="Nordic XC90 Hybrid">
+    </div>
+    <div class="card-body">
+      <h3>Nordic XC90 Hybrid</h3>
+      <ul>
+        <li>2.0 л, гибрид (310 л.с.)</li>
+        <li>Автомат, полный привод</li>
+        <li>2026 год</li>
+      </ul>
+      <div class="price">7 250 000 ₽</div>
+      <div class="card-actions">
+        <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
+        <a href="contacts.html" class="btn">Забронировать</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- 3. Electro Model S Plaid -->
+  <article class="card">
+    <div class="card-img-wrap">
+      <span class="badge">Электро</span>
+      <img src="img/wf.jpg" alt="Electro Model S Plaid">
+    </div>
+    <div class="card-body">
+      <h3>Electro Model S Plaid</h3>
+      <ul>
+        <li>Запас хода: до 620 км</li>
+        <li>Разгон 0–100 км/ч: 2.4 сек</li>
+        <li>2026 год</li>
+      </ul>
+      <div class="price">8 100 000 ₽</div>
+      <div class="card-actions">
+        <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
+        <a href="contacts.html" class="btn">Забронировать</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- 4. Stuttgart 911 Carrera -->
+  <article class="card">
+    <div class="card-img-wrap">
+      <span class="badge">Спорт</span>
+      <img src="img/porsche-911-carrera-t3.jpg" alt="Stuttgart 911 Carrera">
+    </div>
+    <div class="card-body">
+      <h3>Stuttgart 911 Carrera</h3>
+      <ul>
+        <li>3.0 л, битурбо (385 л.с.)</li>
+        <li>Робот PDK, задний привод</li>
+        <li>2025 год</li>
+      </ul>
+      <div class="price">14 500 000 ₽</div>
+      <div class="card-actions">
+        <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
+        <a href="contacts.html" class="btn">Забронировать</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- 5. Apex Cruiser 300 GR -->
+  <article class="card">
+    <div class="card-img-wrap">
+      <span class="badge">Внедорожник</span>
+      <img src="img/KMO_152985_09754_1_t218_113137.jpg" alt="Apex Cruiser 300 GR">
+    </div>
+    <div class="card-body">
+      <h3>Apex Cruiser 300 GR</h3>
+      <ul>
+        <li>3.5 л, V6 бензин (415 л.с.)</li>
+        <li>Автомат, полный привод 4WD</li>
+        <li>2025 год</li>
+      </ul>
+      <div class="price">11 200 000 ₽</div>
+      <div class="card-actions">
+        <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
+        <a href="contacts.html" class="btn">Забронировать</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- 6. Prime E300 AMG Line -->
+  <article class="card">
+    <div class="card-img-wrap">
+      <span class="badge">Бизнес-класс</span>
+      <img src="img/i.jpg" alt="Prime E300 AMG Line">
+    </div>
+    <div class="card-body">
+      <h3>Prime E300 AMG Line</h3>
+      <ul>
+        <li>2.0 л, турбо (258 л.с.)</li>
+        <li>Автомат 9G-Tronic, полный привод</li>
+        <li>2026 год</li>
+      </ul>
+      <div class="price">7 890 000 ₽</div>
+      <div class="card-actions">
+        <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
+        <a href="contacts.html" class="btn">Забронировать</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- 7. City Sedan Prestige 2.5 -->
+  <article class="card">
+    <div class="card-img-wrap">
+      <span class="badge">Выгода 150 000 ₽</span>
+      <img src="img/maxresdefault.jpg" alt="City Sedan Prestige">
+    </div>
+    <div class="card-body">
+      <h3>City Sedan Prestige 2.5</h3>
+      <ul>
+        <li>2.5 л, бензин (200 л.с.)</li>
+        <li>Автомат, передний привод</li>
+        <li>2025 год</li>
+      </ul>
+      <div class="price">3 950 000 ₽</div>
+      <div class="card-actions">
+        <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
+        <a href="contacts.html" class="btn">Забронировать</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- 8. Ingolstadt Q8 Quattro -->
+  <article class="card">
+    <div class="card-img-wrap">
+      <span class="badge">Кроссовер</span>
+      <img src="img/1200x900.jpg" alt="Ingolstadt Q8 Quattro">
+    </div>
+    <div class="card-body">
+      <h3>Ingolstadt Q8 Quattro</h3>
+      <ul>
+        <li>3.0 л, дизель (286 л.с.)</li>
+        <li>Автомат, полный привод</li>
+        <li>2025 год</li>
+      </ul>
+      <div class="price">9 450 000 ₽</div>
+      <div class="card-actions">
+        <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
+        <a href="contacts.html" class="btn">Забронировать</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- 9. Marinelli GT Spider -->
+  <article class="card">
+    <div class="card-img-wrap">
+      <span class="badge">Эксклюзив</span>
+      <img src="img/i2.jpg" alt="Marinelli GT Spider">
+    </div>
+    <div class="card-body">
+      <h3>Marinelli GT Spider</h3>
+      <ul>
+        <li>3.9 л, V8 битурбо (720 л.с.)</li>
+        <li>Робот F1, задний привод</li>
+        <li>2025 год</li>
+      </ul>
+      <div class="price">24 900 000 ₽</div>
+      <div class="card-actions">
+        <button type="button" class="btn-outline" onclick="openCarDetails(this)">Подробнее</button>
+        <a href="contacts.html" class="btn">Тест-драйв</a>
+      </div>
+    </div>
+  </article>
+</div>
+
     </main>
 
     <!-- Модальное окно (мини-окошко) -->
